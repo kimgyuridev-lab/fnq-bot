@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>알바Q</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div>
+        <h1>알바Q</h1>
+        <p>아르바이트 권리 Q&A</p>
+      </div>
+      <button id="newSessionButton" class="primary-button" type="button">새 대화</button>
+      <div class="mode-group" aria-label="사용자 유형">
+        <button data-user-type="GENERAL" class="mode active" type="button">일반</button>
+        <button data-user-type="TEEN" class="mode" type="button">청소년</button>
+        <button data-user-type="FOREIGNER" class="mode" type="button">유학생</button>
+      </div>
+      <section>
+        <h2>최근 대화</h2>
+        <div id="sessionList" class="session-list"></div>
+      </section>
+      <button id="calculatorToggle" class="calculator-fab" type="button" aria-label="주휴수당 계산기 열기" title="주휴수당 계산기">
+        ⌗
+      </button>
+    </aside>
+
+    <main class="chat-shell">
+      <section id="messages" class="messages" aria-live="polite"></section>
+      <div class="chips">
+        <button type="button">주휴수당 지급 조건이 어떻게 되나요?</button>
+        <button type="button">외국인 유학생인데 배달 알바 해도 되나요?</button>
+        <button type="button">청소년 알바는 몇 시간까지 일할 수 있나요?</button>
+      </div>
+      <div id="chatForm" class="chat-form" role="search">
+        <input id="messageInput" autocomplete="off" placeholder="궁금한 내용을 입력하세요" />
+        <button id="sendButton" type="button">전송</button>
+      </div>
+    </main>
+
+    <div id="calculatorPanel" class="calculator-panel" aria-hidden="true">
+      <div class="calculator">
+        <div class="panel-header">
+          <h2>주휴수당 계산기</h2>
+          <button id="calculatorClose" class="icon-button" type="button" aria-label="계산기 닫기">×</button>
+        </div>
+        <label>
+          시급
+          <input id="hourlyWage" type="number" value="10320" min="1" />
+        </label>
+        <label>
+          주 근무시간
+          <input id="weeklyHours" type="number" value="15" min="0" step="0.5" />
+        </label>
+        <label class="checkbox">
+          <input id="attendedAll" type="checkbox" checked />
+          계약 근무일 개근
+        </label>
+        <button id="calculateButton" class="primary-button" type="button">계산</button>
+        <div id="calculatorResult" class="result"></div>
+      </div>
+    </div>
+
+    <script src="./app.js?v=20260706-6"></script>
+  </body>
+</html>
